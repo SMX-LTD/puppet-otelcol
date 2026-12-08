@@ -37,7 +37,7 @@ define otelcol::connector (
   concat::fragment { "otelcol-config-connectors-${name}" :
     target  => 'otelcol-config',
     order   => $real_order,
-    content => stdlib::to_yaml($component),
+    content => otelcol::to_yaml($component),
   }
 
   # Add connector as exporter to specified pipelines
@@ -54,7 +54,7 @@ define otelcol::connector (
     concat::fragment { "otelcol-config-connector-${name}-exporter-${pipeline}" :
       target  => 'otelcol-config',
       order   => $real_order,
-      content => stdlib::to_yaml($exporter_component),
+      content => otelcol::to_yaml($exporter_component),
     }
   }
 
@@ -72,7 +72,7 @@ define otelcol::connector (
     concat::fragment { "otelcol-config-connector-${name}-receiver-${pipeline}" :
       target  => 'otelcol-config',
       order   => $real_order,
-      content => stdlib::to_yaml($receiver_component),
+      content => otelcol::to_yaml($receiver_component),
     }
   }
 }

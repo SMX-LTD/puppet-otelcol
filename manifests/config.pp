@@ -51,16 +51,14 @@ class otelcol::config inherits otelcol {
     mode    => $otelcol::config_file_mode,
     require => Package['otelcol'],
   }
-  concat::fragment { 'otelcol-config-header' :
-    target  => 'otelcol-config',
-    order   => 0,
-    content => '# File Managed by Puppet',
-  }
+  # NOTE: no comment-only "header" fragment here. With format => 'yaml',
+  # concat re-serialises the merged data, so comments never reach the file,
+  # and puppetlabs/concat < 7 crashes on fragments that parse to nil.
 
   concat::fragment { 'otelcol-config-baseconfig' :
     target  => 'otelcol-config',
     order   => 10000,
-    content => stdlib::to_yaml($component),
+    content => otelcol::to_yaml($component),
   }
 
   unless $facts['os']['family'] == 'windows' {

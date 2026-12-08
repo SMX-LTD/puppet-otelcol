@@ -42,7 +42,8 @@ describe 'otelcol' do
                                                                  'owner' => os_defaults[:configowner],
                                                                  'group' => os_defaults[:configgroup],
                                                                })
-          is_expected.to contain_concat__fragment('otelcol-config-header')
+          # comment-only fragments break YAML merging in puppetlabs/concat < 7
+          is_expected.not_to contain_concat__fragment('otelcol-config-header')
           is_expected.to contain_concat__fragment('otelcol-config-baseconfig')
         }
 

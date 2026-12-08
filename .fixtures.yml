@@ -1,5 +1,11 @@
 ---
+# Pinned to the oldest releases this fork supports (what SMX runs today),
+# so the spec suite proves the module still works against them.
 fixtures:
   repositories:
-    concat: https://github.com/puppetlabs/puppetlabs-concat.git
-    stdlib: https://github.com/puppetlabs/puppetlabs-stdlib.git
+    concat:
+      repo: https://github.com/puppetlabs/puppetlabs-concat.git
+      ref: v6.2.0
+    stdlib:
+      repo: https://github.com/puppetlabs/puppetlabs-stdlib.git
+      ref: 5.2.0

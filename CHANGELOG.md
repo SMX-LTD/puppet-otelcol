@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## v3.1.1-smx.1 (SMX fork, unreleased upstream)
+
+**Fixed / compatibility:**
+
+- Support puppetlabs/stdlib >= 5.2.0 and puppetlabs/concat >= 6.2.0 (Puppet >= 5.5.10)
+- Replace `stdlib::to_yaml` with module-local `otelcol::to_yaml`
+- Drop comment-only `otelcol-config-header` fragment (breaks YAML merge on concat < 7, and never reached the rendered file)
+
 ## [v3.1.0](https://github.com/voxpupuli/puppet-otelcol/tree/v3.1.0) (2026-07-07)
 
 [Full Changelog](https://github.com/voxpupuli/puppet-otelcol/compare/v3.0.0...v3.1.0)
