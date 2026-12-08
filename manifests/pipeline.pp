@@ -27,6 +27,6 @@ define otelcol::pipeline (
   concat::fragment { "otelcol-config-pipeline-${name}" :
     target  => 'otelcol-config',
     order   => $real_order,
-    content => stdlib::to_yaml($component),
+    content => otelcol::to_yaml($component),
   }
 }

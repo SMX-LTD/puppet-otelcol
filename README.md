@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+1. [SMX fork: legacy dependency support](#smx-fork-legacy-dependency-support)
 1. [Description](#description)
 1. [Setup](#setup)
    - [Otelcol vs. Otelcol-contrib](#otelcol-vs-otelcol-contrib)
@@ -21,6 +22,30 @@
 [![puppetmodule.info docs](http://www.puppetmodule.info/images/badge.png)](http://www.puppetmodule.info/m/puppet-otelcol)
 [![Apache-2.0](https://img.shields.io/github/license/voxpupuli/puppet-otelcol.svg)](LICENSE)
 [![Donated by APA-TECH](https://img.shields.io/badge/donated%20by-APA%20TECH-005a78.svg)](#transfer-notice)
+
+## SMX fork: legacy dependency support
+
+This fork (`SMX-LTD/puppet-otelcol`, version `3.1.1-smx.1`) relaxes the
+dependency floor so the module can run on SMX's current Puppet estate:
+
+| Dependency          | Upstream requires | This fork accepts   |
+|---------------------|-------------------|---------------------|
+| `puppetlabs/stdlib` | `>= 9.0.0`        | `>= 5.2.0 < 11.0.0` |
+| `puppetlabs/concat` | `>= 9.0.0`        | `>= 6.2.0 < 11.0.0` |
+| Puppet / OpenVox    | OpenVox `>= 8.19` | Puppet `>= 5.5.10`, OpenVox `>= 7` |
+
+Changes compared to upstream:
+
+* `stdlib::to_yaml` (stdlib >= 9 only) is replaced by the module's own
+  `otelcol::to_yaml` function, so no particular stdlib version is needed for it.
+* The comment-only `otelcol-config-header` concat fragment is removed. With
+  `format => 'yaml'`, concat rebuilds the file from the merged data, so the
+  comment never appeared in the output. On concat < 7 the fragment also made
+  the merge fail (`undefined method 'empty?' for nil`), leaving an empty `config.yaml`.
+
+Verified with stdlib 5.2.0 + concat 6.2.0 on Puppet 5.5.22 and 6.29.0
+(`puppet apply`), and with the full spec suite on OpenVox 8 against both
+those versions and the latest stdlib/concat releases.
 
 ## Description
 

@@ -31,6 +31,10 @@
 
 * `otelcol::component`: Define a component for the OpenTelemetry Collector Configuration
 
+### Functions
+
+* [`otelcol::to_yaml`](#otelcol--to_yaml): Convert a data structure to a YAML document.
+
 ### Data types
 
 * [`Otelcol::Component::Name`](#Otelcol--Component--Name): Type for name of Otel Collector Ressources
@@ -660,6 +664,32 @@ Data type: `Array[String[1]]`
 The pipelines the receiver is part of
 
 Default value: `[]`
+
+## Functions
+
+### <a name="otelcol--to_yaml"></a>`otelcol::to_yaml`
+
+Type: Ruby 4.x API
+
+Module-local replacement for `stdlib::to_yaml`, which only exists in
+puppetlabs/stdlib >= 9.0.0. Shipping our own copy lets this module work
+with older stdlib releases (e.g. 5.x) and avoids the deprecation warning
+that newer stdlib releases emit for the non-namespaced `to_yaml`.
+
+#### `otelcol::to_yaml(Any $data)`
+
+Module-local replacement for `stdlib::to_yaml`, which only exists in
+puppetlabs/stdlib >= 9.0.0. Shipping our own copy lets this module work
+with older stdlib releases (e.g. 5.x) and avoids the deprecation warning
+that newer stdlib releases emit for the non-namespaced `to_yaml`.
+
+Returns: `String` The YAML document.
+
+##### `data`
+
+Data type: `Any`
+
+The data to convert to YAML.
 
 ## Data types
 
