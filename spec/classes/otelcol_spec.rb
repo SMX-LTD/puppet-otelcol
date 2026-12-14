@@ -466,6 +466,54 @@ describe 'otelcol' do
           it { is_expected.to contain_file('otelcol-environment').with_content(%r{HTTP_PROXY="127.0.0.1:8888"}) }
           it { is_expected.to contain_file('otelcol-environment').with_content(%r{HTTPS_PROXY="127.0.0.1:8888"}) }
         end
+
+        context 'with environment' do
+          let :params do
+            {
+              environment: { 'WORKSPACE_ID' => '123', 'QUOTED' => 'a"b\\c' },
+            }
+          end
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to contain_file('otelcol-environment').with_content(%r{^WORKSPACE_ID="123"$}) }
+          it { is_expected.to contain_file('otelcol-environment').with_content(%r{^QUOTED="a\\"b\\\\c"$}) }
+          it { is_expected.to contain_file('otelcol-environment').with_content(%r{^OTELCOL_OPTIONS=}) }
+        end
+
+        context 'with environment_secrets' do
+          let :params do
+            {
+              environment: { 'CLIENT_ID' => 'id', 'OVERRIDDEN' => 'plain' },
+              environment_secrets: { 'CLIENT_SECRET' => 's3cret', 'OVERRIDDEN' => 'secret' },
+            }
+          end
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to contain_file('otelcol-environment').with_content(sensitive(%r{^CLIENT_ID="id"$})) }
+          it { is_expected.to contain_file('otelcol-environment').with_content(sensitive(%r{^CLIENT_SECRET="s3cret"$})) }
+          it { is_expected.to contain_file('otelcol-environment').with_content(sensitive(%r{^OVERRIDDEN="secret"$})) }
+        end
+
+        context 'with environment_secrets as Sensitive' do
+          let :params do
+            {
+              environment_secrets: sensitive('CLIENT_SECRET' => 's3cret'),
+            }
+          end
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to contain_file('otelcol-environment').with_content(sensitive(%r{^CLIENT_SECRET="s3cret"$})) }
+        end
+
+        context 'with an invalid environment variable name' do
+          let :params do
+            {
+              environment: { 'NOT-VALID' => 'x' },
+            }
+          end
+
+          it { is_expected.to compile.and_raise_error(%r{environment}) }
+        end
       end
 
       context 'with service_configcheck' do

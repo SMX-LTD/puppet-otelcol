@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## v3.1.1-smx.2 (SMX fork, unreleased upstream)
+
+**Implemented enhancements:**
+
+- Add `environment` and `environment_secrets` to write extra variables to the environment file, for `${env:NAME}`
+  references in the collector config. With `environment_secrets` set, the file is managed as Sensitive.
+
 ## v3.1.1-smx.1 (SMX fork, unreleased upstream)
 
 **Fixed / compatibility:**

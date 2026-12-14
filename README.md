@@ -25,7 +25,7 @@
 
 ## SMX fork: legacy dependency support
 
-This fork (`SMX-LTD/puppet-otelcol`, version `3.1.1-smx.1`) relaxes the
+This fork (`SMX-LTD/puppet-otelcol`, version `3.1.1-smx.2`) relaxes the
 dependency floor so the module can run on SMX's current Puppet estate:
 
 | Dependency          | Upstream requires | This fork accepts   |
@@ -46,6 +46,19 @@ Changes compared to upstream:
 Verified with stdlib 5.2.0 + concat 6.2.0 on Puppet 5.5.22 and 6.29.0
 (`puppet apply`), and with the full spec suite on OpenVox 8 against both
 those versions and the latest stdlib/concat releases.
+
+### Environment variables and secrets (3.1.1-smx.2)
+
+`environment` and `environment_secrets` add variables to the environment file the service reads, so the collector
+config can use `${env:NAME}`. Put secrets in `environment_secrets` (eyaml in hiera): when it is not empty, the whole
+file is managed as Sensitive and its content never appears in Puppet diffs, logs or reports.
+
+```yaml
+otelcol::environment:
+  WORKSPACE_ID: '1234567890'
+otelcol::environment_secrets:            # in an .eyaml file
+  DATABRICKS_CLIENT_SECRET: ENC[PKCS7,...]
+```
 
 ## Description
 

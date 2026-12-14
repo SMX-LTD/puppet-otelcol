@@ -1,6 +1,6 @@
 {
   "name": "puppet-otelcol",
-  "version": "3.1.1-smx.1",
+  "version": "3.1.1-smx.2",
   "author": "Vox Pupuli",
   "summary": "Installs and Manages Open Telemetry Collector",
   "license": "Apache-2.0",
