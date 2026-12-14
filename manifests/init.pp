@@ -12,6 +12,13 @@
 #   path of the environment file used for service
 # @param run_options
 #   additional options for service
+# @param environment
+#   Extra variables written to the environment file (`NAME => value`), for `${env:NAME}` references in the
+#   collector config. Not used on Windows.
+# @param environment_secrets
+#   Like `environment`, for secret values (for example eyaml-encrypted in hiera). When it is not empty the whole
+#   environment file is managed as Sensitive, so its content never appears in diffs or reports. Accepts a plain
+#   hash or a Sensitive hash (hiera `lookup_options` `convert_to: Sensitive`). Not used on Windows.
 # @param config_file
 #   path to config file
 # @param config_file_owner
@@ -65,6 +72,11 @@ class otelcol (
   Boolean $service_configcheck                   = true,
   String  $environment_file                      = "/etc/${package_name}/${package_name}.conf",
   Optional[String]  $run_options                 = undef,
+  Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String] $environment = {},
+  Variant[
+    Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String],
+    Sensitive[Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String]]
+  ] $environment_secrets = {},
   String  $config_file                           = "/etc/${package_name}/config.yaml",
   Optional[String]  $config_file_owner           = undef,
   Optional[String]  $config_file_group           = undef,

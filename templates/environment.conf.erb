@@ -8,3 +8,6 @@ OTELCOL_OPTIONS="<%= scope.lookupvar('otelcol::run_options')%> --config=<%= scop
 HTTP_PROXY="<%= @proxy_host %>:<%= @proxy_port %>"
 HTTPS_PROXY="<%= @proxy_host %>:<%= @proxy_port %>"
 <%- end -%>
+<%- @environment_vars.keys.sort.each do |name| -%>
+<%= name %>="<%= @environment_vars[name].to_s.gsub('\\') { '\\\\' }.gsub('"') { '\\"' } %>"
+<%- end -%>

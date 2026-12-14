@@ -60,6 +60,8 @@ The following parameters are available in the `otelcol` class:
 * [`service_configcheck`](#-otelcol--service_configcheck)
 * [`environment_file`](#-otelcol--environment_file)
 * [`run_options`](#-otelcol--run_options)
+* [`environment`](#-otelcol--environment)
+* [`environment_secrets`](#-otelcol--environment_secrets)
 * [`config_file`](#-otelcol--config_file)
 * [`config_file_owner`](#-otelcol--config_file_owner)
 * [`config_file_group`](#-otelcol--config_file_group)
@@ -131,6 +133,32 @@ Data type: `Optional[String]`
 additional options for service
 
 Default value: `undef`
+
+##### <a name="-otelcol--environment"></a>`environment`
+
+Data type: `Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String]`
+
+Extra variables written to the environment file (`NAME => value`), for `${env:NAME}` references in the
+collector config. Not used on Windows.
+
+Default value: `{}`
+
+##### <a name="-otelcol--environment_secrets"></a>`environment_secrets`
+
+Data type:
+
+```puppet
+Variant[
+    Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String],
+    Sensitive[Hash[Pattern[/\A[A-Za-z_][A-Za-z0-9_]*\z/], String]]
+  ]
+```
+
+Like `environment`, for secret values (for example eyaml-encrypted in hiera). When it is not empty the whole
+environment file is managed as Sensitive, so its content never appears in diffs or reports. Accepts a plain
+hash or a Sensitive hash (hiera `lookup_options` `convert_to: Sensitive`). Not used on Windows.
+
+Default value: `{}`
 
 ##### <a name="-otelcol--config_file"></a>`config_file`
 

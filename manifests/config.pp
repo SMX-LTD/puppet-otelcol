@@ -62,10 +62,20 @@ class otelcol::config inherits otelcol {
   }
 
   unless $facts['os']['family'] == 'windows' {
+    $environment_secrets = $otelcol::environment_secrets ? {
+      Sensitive => $otelcol::environment_secrets.unwrap,
+      default   => $otelcol::environment_secrets,
+    }
+    # Used by the template: plain variables first, secrets override a plain variable of the same name.
+    $environment_vars = $otelcol::environment + $environment_secrets
+    $environment_content = template('otelcol/environment.conf.erb')
     file { 'otelcol-environment' :
       ensure  => 'file',
       path    => $otelcol::environment_file,
-      content => template('otelcol/environment.conf.erb'),
+      content => $environment_secrets.empty ? {
+        true    => $environment_content,
+        default => Sensitive($environment_content),
+      },
       owner   => $real_config_file_owner,
       group   => $real_config_file_group,
       mode    => $otelcol::config_file_mode,
